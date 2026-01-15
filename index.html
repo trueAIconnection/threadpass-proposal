@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compliance & Legal Specialist — ThreadPass</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== CSS RESET ===== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ===== CSS VARIABLES ===== */
+    :root {
+      /* MIN Colors */
+      --min-black: #1A1A1A;
+      --min-charcoal: #4A4A4A;
+      --min-gray: #7A7A7A;
+      --min-gray-light: #E8E8E8;
+      --min-off-white: #FAFAFA;
+      --min-white: #FFFFFF;
+      --min-accent: #2A9D8F;
+      --min-accent-light: rgba(42, 157, 143, 0.12);
+      --min-accent-dark: #238377;
+
+      /* Pastels */
+      --min-sage: #7D9F8C;
+      --min-sage-dim: rgba(125, 159, 140, 0.12);
+      --min-sage-text: #5C7D68;
+
+      /* Typography */
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Inter', -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Spacing */
+      --space-xs: 8px;
+      --space-sm: 16px;
+      --space-md: 24px;
+      --space-lg: 40px;
+      --space-xl: 64px;
+      --space-2xl: 96px;
+
+      /* Animation */
+      --ease-out: cubic-bezier(0.33, 1, 0.68, 1);
+      --duration-fast: 150ms;
+      --duration-normal: 250ms;
+
+      /* Shadows */
+      --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.08);
+
+      /* Radius */
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+    }
+
+    /* ===== BASE STYLES ===== */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--min-black);
+      background: var(--min-white);
+    }
+
+    /* ===== CONTAINER ===== */
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 40px);
+    }
+
+    /* ===== TYPOGRAPHY ===== */
+    .title-hero {
+      font-family: var(--font-display);
+      font-size: clamp(40px, 7vw, 64px);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--min-black);
+    }
+
+    .title-section {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: var(--min-black);
+    }
+
+    .title-card {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--min-black);
+    }
+
+    .label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--min-gray);
+    }
+
+    .chapter {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--min-accent);
+      letter-spacing: 0.02em;
+    }
+
+    .body-text {
+      color: var(--min-charcoal);
+      line-height: 1.7;
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--min-gray-light);
+      z-index: 100;
+      padding: var(--space-md) 0;
+    }
+
+    .header__inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header__brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .header__logo {
+      height: 32px;
+      width: auto;
+    }
+
+    .header__name {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--min-black);
+    }
+
+    .header__status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--min-gray);
+    }
+
+    .header__dot {
+      width: 8px;
+      height: 8px;
+      background: var(--min-accent);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    /* ===== SECTIONS ===== */
+    .section {
+      padding: clamp(60px, 10vw, 100px) 0;
+    }
+
+    .section--hero {
+      padding: clamp(80px, 12vw, 120px) 0 clamp(60px, 10vw, 100px);
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .section--white {
+      background: var(--min-white);
+    }
+
+    .section--off-white {
+      background: var(--min-off-white);
+    }
+
+    .section--accent-light {
+      background: var(--min-accent-light);
+    }
+
+    /* ===== HERO LOGO ===== */
+    .hero-logo {
+      display: block;
+      width: 800px;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto var(--space-xl);
+    }
+
+    /* ===== SECTION HEADERS ===== */
+    .section-header {
+      margin-bottom: var(--space-xl);
+    }
+
+    .section-header--center {
+      text-align: center;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .section-header__subtitle {
+      font-size: 18px;
+      color: var(--min-charcoal);
+      margin-top: var(--space-sm);
+      line-height: 1.6;
+    }
+
+    /* ===== CARDS ===== */
+    .card {
+      background: var(--min-white);
+      border: 1px solid var(--min-gray-light);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg);
+      transition: box-shadow var(--duration-normal) var(--ease-out);
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .card--accent {
+      border-color: var(--min-accent);
+      border-width: 2px;
+    }
+
+    /* ===== TASK CARDS ===== */
+    .task-card {
+      background: var(--min-white);
+      border: 1px solid var(--min-gray-light);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .task-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--min-accent);
+    }
+
+    .task-card__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      margin-bottom: var(--space-sm);
+    }
+
+    .task-card__priority {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--min-accent);
+    }
+
+    /* ===== BADGES ===== */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .badge--sage {
+      background: var(--min-sage-dim);
+      color: var(--min-sage-text);
+    }
+
+    .badge--accent {
+      background: var(--min-accent-light);
+      color: var(--min-accent-dark);
+    }
+
+    /* ===== LISTS ===== */
+    .checklist {
+      list-style: none;
+      padding: 0;
+    }
+
+    .checklist li {
+      padding: var(--space-sm) 0;
+      padding-left: 32px;
+      position: relative;
+      border-bottom: 1px solid var(--min-gray-light);
+      color: var(--min-charcoal);
+    }
+
+    .checklist li:last-child {
+      border-bottom: none;
+    }
+
+    .checklist li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--min-accent);
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    /* ===== GRID ===== */
+    .grid {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .grid--2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid--3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .grid--auto {
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    @media (max-width: 768px) {
+      .grid--2, .grid--3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ===== TABLE ===== */
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: var(--space-lg) 0;
+    }
+
+    .table th {
+      text-align: left;
+      padding: 12px 16px;
+      border-bottom: 2px solid var(--min-gray-light);
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--min-black);
+    }
+
+    .table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--min-gray-light);
+      font-size: 14px;
+    }
+
+    .table tr:hover td {
+      background: var(--min-off-white);
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      padding: var(--space-xl) 0 var(--space-lg);
+      border-top: 1px solid var(--min-gray-light);
+      background: var(--min-off-white);
+    }
+
+    .footer__content {
+      text-align: center;
+      font-size: 14px;
+      color: var(--min-gray);
+    }
+
+    .footer__logo {
+      display: block;
+      width: 240px;
+      height: auto;
+      margin: 0 auto var(--space-lg);
+    }
+
+    /* ===== UTILITIES ===== */
+    .text-center { text-align: center; }
+    .mb-xs { margin-bottom: var(--space-xs); }
+    .mb-sm { margin-bottom: var(--space-sm); }
+    .mb-md { margin-bottom: var(--space-md); }
+    .mb-lg { margin-bottom: var(--space-lg); }
+    .mb-xl { margin-bottom: var(--space-xl); }
+    .mb-2xl { margin-bottom: var(--space-2xl); }
+    .mt-sm { margin-top: var(--space-sm); }
+    .mt-md { margin-top: var(--space-md); }
+    .mt-lg { margin-top: var(--space-lg); }
+    .mt-xl { margin-top: var(--space-xl); }
+    .flex { display: flex; }
+    .flex-wrap { flex-wrap: wrap; }
+    .gap-sm { gap: var(--space-sm); }
+    .gap-md { gap: var(--space-md); }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .max-w-700 { max-width: 700px; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+
+    /* ===== HIGHLIGHT BOX ===== */
+    .highlight-box {
+      background: var(--min-accent-light);
+      border-left: 4px solid var(--min-accent);
+      padding: var(--space-md);
+      border-radius: var(--radius-sm);
+      margin: var(--space-lg) 0;
+    }
+
+    .highlight-box strong {
+      color: var(--min-accent-dark);
+    }
+
+    /* ===== SECTION 08 - WORKING RELATIONSHIP ===== */
+    .collab-cards {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .collab-card {
+      background: var(--min-white);
+      border: 1px solid var(--min-gray-light);
+      border-radius: var(--radius-lg);
+      padding: var(--space-md);
+    }
+
+    .collab-card__title {
+      font-weight: 600;
+      color: var(--min-black);
+      margin-bottom: 4px;
+    }
+
+    .collab-card__text {
+      font-size: 14px;
+      color: var(--min-charcoal);
+      margin: 0;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media print {
+      .header { position: relative; }
+      .section { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======================================================================
+       HEADER
+       ====================================================================== -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#" class="header__brand">
+        <img src="threadpass-png.png" alt="ThreadPass" class="header__logo">
+        <span class="header__name">ThreadPass</span>
+      </a>
+      <div class="header__status">
+        <span class="header__dot"></span>
+        <span>ROLE DESCRIPTION — Q1 2026</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       HERO SECTION
+       ====================================================================== -->
+  <section class="section section--hero section--white">
+    <div class="container">
+      <div class="max-w-700 mx-auto text-center">
+        <img src="threadpass-png.png" alt="ThreadPass" class="hero-logo">
+        <span class="label mb-sm" style="display: block;">OPEN POSITION</span>
+        <h1 class="title-hero mb-md">
+          Compliance & Legal Specialist
+        </h1>
+        <p class="body-text mb-lg" style="font-size: 20px;">
+          Join ThreadPass as we build the authoritative Digital Product Passport platform for European fashion SMEs navigating ESPR compliance.
+        </p>
+        <div class="flex justify-center gap-md flex-wrap mb-xl">
+          <span class="badge badge--accent">Part-Time (15-25 hrs/month)</span>
+          <span class="badge badge--sage">6 Month Contract</span>
+          <span class="badge badge--sage">Hybrid/Remote</span>
+        </div>
+      </div>
+
+      <!-- Quick Facts -->
+      <div class="grid grid--3">
+        <div class="card text-center">
+          <div class="chapter mb-sm">[TYPE]</div>
+          <div class="title-card mb-xs">Part-Time</div>
+          <p style="font-size: 14px; color: var(--min-gray);">15-25 hours/month</p>
+        </div>
+        <div class="card card--accent text-center">
+          <div class="chapter mb-sm">[DURATION]</div>
+          <div class="title-card mb-xs">6 Months</div>
+          <p style="font-size: 14px; color: var(--min-gray);">With ongoing option</p>
+        </div>
+        <div class="card text-center">
+          <div class="chapter mb-sm">[LOCATION]</div>
+          <div class="title-card mb-xs">Hybrid</div>
+          <p style="font-size: 14px; color: var(--min-gray);">Berlin-based preferred</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       ABOUT THREADPASS
+       ====================================================================== -->
+  <section class="section section--off-white">
+    <div class="container">
+      <div class="section-header">
+        <span class="chapter mb-sm" style="display: block;">[01]</span>
+        <h2 class="title-section">About ThreadPass</h2>
+        <p class="section-header__subtitle">
+          We're building the "Shopify for Digital Product Passports" — helping 50,000+ European fashion SMEs prepare for mandatory 2028 ESPR compliance.
+        </p>
+      </div>
+
+      <div class="grid grid--2">
+        <div>
+          <h3 class="title-card mb-md">Our Mission</h3>
+          <p class="body-text mb-lg">
+            ThreadPass transforms regulatory compliance into competitive advantage. We're targeting underserved fashion brands (€2-50M revenue) across DACH and Italy with a fast, affordable, designer-friendly DPP solution.
+          </p>
+          <ul class="checklist">
+            <li>2-3 week implementation vs. 6-12 months for enterprise</li>
+            <li>€200-500/month vs. €500-20,000/month competitors</li>
+            <li>Built for designers, not IT departments</li>
+            <li>Dual B2B/B2C sustainable fashion marketplace</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="title-card mb-md">Current Stage</h3>
+          <p class="body-text mb-md">
+            <strong>Pre-launch development</strong>, targeting 2027 market entry
+          </p>
+          <table class="table">
+            <tr>
+              <td><strong>Team</strong></td>
+              <td>2 co-founders (CEO + COO)</td>
+            </tr>
+            <tr>
+              <td><strong>Location</strong></td>
+              <td>Berlin (Startup Incubator Berlin)</td>
+            </tr>
+            <tr>
+              <td><strong>Market</strong></td>
+              <td>€240M addressable market</td>
+            </tr>
+            <tr>
+              <td><strong>Timeline</strong></td>
+              <td>Launch Q2-Q3 2027</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       WHY THIS ROLE EXISTS
+       ====================================================================== -->
+  <section class="section section--white">
+    <div class="container">
+      <div class="section-header section-header--center">
+        <span class="chapter mb-sm" style="display: block;">[02]</span>
+        <h2 class="title-section">Why This Role Exists</h2>
+        <p class="section-header__subtitle">
+          ThreadPass needs regulatory expertise to validate our platform, build market credibility, and unlock funding opportunities.
+        </p>
+      </div>
+
+      <div class="highlight-box">
+        <p style="font-size: 18px; margin: 0;">
+          <strong>This role transforms ThreadPass</strong> from "tech startup building compliance software" to "regulatory experts who built technology to scale their knowledge."
+        </p>
+      </div>
+
+      <div class="grid grid--2">
+        <div class="card">
+          <h3 class="title-card mb-md">Strategic Impact</h3>
+          <ul class="checklist">
+            <li>Validate platform meets ESPR requirements</li>
+            <li>Build credibility with risk-averse SME customers</li>
+            <li>Enable investor confidence through regulatory understanding</li>
+            <li>Identify EU funding opportunities and partnerships</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 class="title-card mb-md">Market Positioning</h3>
+          <ul class="checklist">
+            <li>Establish ThreadPass as ESPR compliance authority</li>
+            <li>Create competitive moat through deep regulatory knowledge</li>
+            <li>Differentiate from pure-tech competitors</li>
+            <li>Support thought leadership and content strategy</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       CORE RESPONSIBILITIES
+       ====================================================================== -->
+  <section class="section section--off-white">
+    <div class="container">
+      <div class="section-header">
+        <span class="chapter mb-sm" style="display: block;">[03]</span>
+        <h2 class="title-section">Core Responsibilities</h2>
+        <p class="section-header__subtitle">
+          Four prioritized areas of focus, ordered by immediate business impact.
+        </p>
+      </div>
+
+      <!-- Priority 1 -->
+      <div class="task-card">
+        <div class="task-card__header">
+          <div>
+            <span class="task-card__priority">PRIORITY 1</span>
+            <h3 class="title-card mt-sm">Regulatory Research & Monitoring</h3>
+          </div>
+        </div>
+        <p class="body-text mb-md">
+          Keep ThreadPass ahead of ESPR implementation developments by tracking EU Commission outputs and translating regulatory updates into actionable business intelligence.
+        </p>
+        <p class="body-text mb-sm"><strong>Key Activities:</strong></p>
+        <ul class="checklist">
+          <li>Monitor EU Official Journal for delegated act publications (textiles expected late 2026/early 2027)</li>
+          <li>Track Ecodesign Forum and EURATEX committee outputs</li>
+          <li>Analyze regulatory changes and document platform impacts</li>
+          <li>Identify compliance gaps between current platform and emerging requirements</li>
+        </ul>
+        <p class="body-text mt-md"><strong>Deliverables:</strong> Monthly regulatory briefs, quarterly deep-dive analyses, ongoing compliance matrix</p>
+      </div>
+
+      <!-- Priority 2 -->
+      <div class="task-card">
+        <div class="task-card__header">
+          <div>
+            <span class="task-card__priority">PRIORITY 2</span>
+            <h3 class="title-card mt-sm">Platform & Product Validation</h3>
+          </div>
+        </div>
+        <p class="body-text mb-md">
+          Ensure ThreadPass platform architecture meets regulatory requirements as they're defined, providing technical guidance for flexible compliance-ready systems.
+        </p>
+        <p class="body-text mb-sm"><strong>Key Activities:</strong></p>
+        <ul class="checklist">
+          <li>Review platform data models and workflows against known ESPR framework</li>
+          <li>Validate data collection templates align with anticipated DPP requirements</li>
+          <li>Identify technical features needed for compliance (audit trails, data provenance)</li>
+          <li>Conduct competitor compliance analysis for differentiation opportunities</li>
+        </ul>
+        <p class="body-text mt-md"><strong>Deliverables:</strong> Platform compliance assessment, feature recommendations, competitor analysis</p>
+      </div>
+
+      <!-- Priority 3 -->
+      <div class="task-card">
+        <div class="task-card__header">
+          <div>
+            <span class="task-card__priority">PRIORITY 3</span>
+            <h3 class="title-card mt-sm">Industry Partnerships & Funding</h3>
+          </div>
+        </div>
+        <p class="body-text mb-md">
+          Connect ThreadPass to EU funding programs and strategic industry partners, unlocking capital and ecosystem opportunities.
+        </p>
+        <p class="body-text mb-sm"><strong>Key Activities:</strong></p>
+        <ul class="checklist">
+          <li>Research EU funding programs (EIC Accelerator, Digital Europe Programme, EDIH)</li>
+          <li>Build relationships with industry associations (EURATEX, fashion sustainability networks)</li>
+          <li>Explore partnerships with certification bodies, testing labs, legal firms</li>
+          <li>Support funding applications with compliance sections and regulatory context</li>
+        </ul>
+        <p class="body-text mt-md"><strong>Deliverables:</strong> Funding opportunity tracker, partnership target list, application support materials</p>
+      </div>
+
+      <!-- Priority 4 -->
+      <div class="task-card">
+        <div class="task-card__header">
+          <div>
+            <span class="task-card__priority">PRIORITY 4</span>
+            <h3 class="title-card mt-sm">Content Creation & Thought Leadership</h3>
+          </div>
+        </div>
+        <p class="body-text mb-md">
+          Establish ThreadPass as ESPR compliance authority for SME market through educational content and expert positioning.
+        </p>
+        <p class="body-text mb-sm"><strong>Key Activities:</strong></p>
+        <ul class="checklist">
+          <li>Develop compliance guides and educational materials for SME customers</li>
+          <li>Create whitepapers positioning ThreadPass regulatory expertise</li>
+          <li>Support investor materials with regulatory validation and market context</li>
+          <li>Contribute to website, blog, and marketing collateral</li>
+        </ul>
+        <p class="body-text mt-md"><strong>Deliverables:</strong> 1-2 whitepapers per quarter, pitch deck support, SME compliance resources</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       TIME ALLOCATION
+       ====================================================================== -->
+  <section class="section section--white">
+    <div class="container">
+      <div class="section-header section-header--center">
+        <span class="chapter mb-sm" style="display: block;">[04]</span>
+        <h2 class="title-section">Monthly Time Allocation</h2>
+        <p class="section-header__subtitle">
+          15-25 hours per month structured for maximum impact
+        </p>
+      </div>
+
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Activity</th>
+            <th>Hours/Month</th>
+            <th>Frequency</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Regulatory monitoring & research</td>
+            <td>4-6 hours</td>
+            <td>Ongoing</td>
+          </tr>
+          <tr>
+            <td>Founder sync meetings</td>
+            <td>2-3 hours</td>
+            <td>Bi-weekly (1-1.5 hrs each)</td>
+          </tr>
+          <tr>
+            <td>Platform/product review sessions</td>
+            <td>3-5 hours</td>
+            <td>As needed</td>
+          </tr>
+          <tr>
+            <td>Content creation & documentation</td>
+            <td>4-6 hours</td>
+            <td>Ongoing</td>
+          </tr>
+          <tr>
+            <td>Partnership/funding research</td>
+            <td>2-4 hours</td>
+            <td>As needed</td>
+          </tr>
+          <tr>
+            <td>Ad-hoc advisory support</td>
+            <td>2-3 hours</td>
+            <td>As needed</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SUCCESS METRICS
+       ====================================================================== -->
+  <section class="section section--off-white">
+    <div class="container">
+      <div class="section-header">
+        <span class="chapter mb-sm" style="display: block;">[05]</span>
+        <h2 class="title-section">Success Metrics</h2>
+      </div>
+
+      <div class="highlight-box">
+        <p style="font-size: 18px; margin: 0;">
+          <strong>At this early stage, all progress is success.</strong> We're measuring learning, insight quality, and strategic guidance — not output volume.
+        </p>
+      </div>
+
+      <div class="grid grid--2">
+        <div class="card">
+          <h3 class="title-card mb-md">Quantitative Indicators</h3>
+          <ul class="checklist">
+            <li>Regulatory updates documented and shared</li>
+            <li>Funding opportunities identified</li>
+            <li>Content pieces produced (guides, whitepapers)</li>
+            <li>Platform compliance gaps identified</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 class="title-card mb-md">Qualitative Outcomes</h3>
+          <ul class="checklist">
+            <li>Founder confidence in regulatory landscape</li>
+            <li>Quality of insights informing product decisions</li>
+            <li>Investor feedback on regulatory credibility</li>
+            <li>Customer trust signals during sales</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-lg">
+        <p class="body-text" style="font-size: 18px;">
+          <strong>Primary Goal:</strong> Ensure founders can confidently answer investor and customer questions about ESPR compliance and platform regulatory alignment.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       QUALIFICATIONS
+       ====================================================================== -->
+  <section class="section section--white">
+    <div class="container">
+      <div class="section-header">
+        <span class="chapter mb-sm" style="display: block;">[06]</span>
+        <h2 class="title-section">Qualifications</h2>
+      </div>
+
+      <div class="grid grid--3">
+        <div class="card">
+          <h3 class="title-card mb-md">Must Have</h3>
+          <ul class="checklist">
+            <li>Law and/or compliance experience</li>
+            <li>Understanding of EU regulatory frameworks</li>
+            <li>Strong research and analytical skills</li>
+            <li>Excellent written communication</li>
+            <li>Self-directed work style</li>
+            <li>Fluent English</li>
+          </ul>
+        </div>
+        <div class="card card--accent">
+          <h3 class="title-card mb-md">Should Have</h3>
+          <ul class="checklist">
+            <li>Fashion/textile industry knowledge</li>
+            <li>ESPR, DPP, or circular economy familiarity</li>
+            <li>EU funding application experience</li>
+            <li>German language skills</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 class="title-card mb-md">Nice to Have</h3>
+          <ul class="checklist">
+            <li>Startup experience</li>
+            <li>EU sustainability/regulatory network</li>
+            <li>Content creation experience</li>
+            <li>Thought leadership background</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       COMPENSATION
+       ====================================================================== -->
+  <section class="section section--off-white">
+    <div class="container">
+      <div class="section-header">
+        <span class="chapter mb-sm" style="display: block;">[07]</span>
+        <h2 class="title-section">Compensation Structure</h2>
+        <p class="section-header__subtitle">
+          Flexible arrangement combining deferred payment with equity participation
+        </p>
+      </div>
+
+      <div class="highlight-box mb-lg">
+        <p style="margin: 0;">
+          <strong>Initial 6-Month Phase:</strong> Work performed will be compensated upon investment return/funding milestone, with equity component negotiated collaboratively.
+        </p>
+      </div>
+
+      <div class="grid grid--2">
+        <div class="card">
+          <h3 class="title-card mb-md">Deferred Payment Agreement</h3>
+          <p class="body-text mb-sm">
+            Work during initial 6-month period compensated within agreed timeframe of:
+          </p>
+          <ul class="checklist">
+            <li>Funding event milestone</li>
+            <li>Specific revenue milestone</li>
+            <li>Mutually agreed payment schedule</li>
+          </ul>
+          <p class="body-text mt-md">
+            <strong>Rate to be determined:</strong> Based on market standards, equity accepted, and risk-sharing arrangement.
+          </p>
+        </div>
+        <div class="card">
+          <h3 class="title-card mb-md">Equity Component</h3>
+          <p class="body-text mb-md">
+            Proposed range: <strong>0.5-1.5%</strong> equity stake
+          </p>
+          <p class="body-text mb-sm">
+            To be negotiated based on:
+          </p>
+          <ul class="checklist">
+            <li>Total hourly/monthly commitment</li>
+            <li>Deferred payment amount</li>
+            <li>Risk-sharing level</li>
+            <li>Strategic value contribution</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-lg">
+        <h3 class="title-card mb-md">Future Phase (Month 7+)</h3>
+        <p class="body-text mb-sm">
+          Upon successful completion of initial contract:
+        </p>
+        <ul class="checklist">
+          <li>Option to continue as retained advisor (5-10 hrs/month)</li>
+          <li>Paid monthly consultancy retainer once funded</li>
+          <li>Potential transition to part-time employee role</li>
+          <li>Adjusted compensation for Berlin funding program (if required)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       WORKING RELATIONSHIP - SECTION 08 (FIXED)
+       ====================================================================== -->
+  <section class="section section--white">
+    <div class="container">
+      <div class="section-header">
+        <span class="chapter mb-sm" style="display: block;">[08]</span>
+        <h2 class="title-section">Working Relationship</h2>
+      </div>
+
+      <div class="grid grid--2">
+        <div>
+          <h3 class="title-card mb-md">Collaboration Model</h3>
+          <div class="collab-cards">
+            <div class="collab-card">
+              <p class="collab-card__title">Direct Partnership with Founders</p>
+              <p class="collab-card__text">Work closely with CEO (Alina - fashion/business) and COO (AI Connection - tech/operations)</p>
+            </div>
+            <div class="collab-card">
+              <p class="collab-card__title">Bi-weekly Sync Meetings</p>
+              <p class="collab-card__text">1-1.5 hour check-ins to review updates, discuss decisions, align priorities</p>
+            </div>
+            <div class="collab-card">
+              <p class="collab-card__title">Asynchronous Communication</p>
+              <p class="collab-card__text">Slack/email for day-to-day, shared docs for knowledge management</p>
+            </div>
+            <div class="collab-card">
+              <p class="collab-card__title">Flexible Scheduling</p>
+              <p class="collab-card__text">You control when/how you work within monthly commitment</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="title-card mb-md">What We Offer</h3>
+          <ul class="checklist mb-lg">
+            <li>Deep dive into cutting-edge EU sustainability regulation</li>
+            <li>Ownership & impact — insights shape product and strategy</li>
+            <li>Ground-floor role in high-growth sustainability tech</li>
+            <li>Berlin startup ecosystem access</li>
+            <li>Equity upside in company success</li>
+          </ul>
+
+          <h3 class="title-card mb-md">What We Need</h3>
+          <ul class="checklist">
+            <li>Proactive communication about learnings and business impacts</li>
+            <li>Practical, actionable guidance (not just theoretical analysis)</li>
+            <li>Startup mindset — comfortable with ambiguity</li>
+            <li>Teaching approach — help us learn regulatory thinking</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       NEXT STEPS - SECTION 09 (FIXED)
+       ====================================================================== -->
+  <section class="section section--accent-light">
+    <div class="container">
+      <div class="section-header section-header--center">
+        <span class="chapter mb-sm" style="display: block;">[09]</span>
+        <h2 class="title-section">Discussion Points</h2>
+        <p class="section-header__subtitle">
+          Topics we'll explore during our meeting
+        </p>
+      </div>
+
+      <div class="grid grid--auto">
+        <div class="card">
+          <h3 class="title-card mb-md">Mutual Fit Assessment</h3>
+          <ul class="checklist">
+            <li>Does this scope align with your expertise and interests?</li>
+            <li>Specific areas you're excited or concerned about?</li>
+            <li>Questions about ThreadPass, vision, or market?</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 class="title-card mb-md">Compensation Negotiation</h3>
+          <ul class="checklist">
+            <li>Expected hourly/monthly rate for this work?</li>
+            <li>Comfort with deferred payment + equity structure?</li>
+            <li>Preferred funding/revenue milestone for payment?</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 class="title-card mb-md">Scope Refinement</h3>
+          <ul class="checklist">
+            <li>Tasks you'd add or remove from description?</li>
+            <li>What would success look like from your perspective?</li>
+            <li>How can we support you in being successful?</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 class="title-card mb-md">Logistics</h3>
+          <ul class="checklist">
+            <li>Availability timeline — when could you start?</li>
+            <li>Concerns about hybrid/remote or Berlin relocation?</li>
+            <li>Preferred communication tools and rhythm?</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="text-center mt-xl">
+        <p class="body-text" style="font-size: 18px;">
+          Following this meeting, if we mutually decide to proceed, we will draft a formal <strong>Consultancy & Equity Agreement</strong> within 2 weeks.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       WHY JOIN THREADPASS - SECTION 10 (FIXED)
+       ====================================================================== -->
+  <section class="section section--white">
+    <div class="container">
+      <div class="section-header section-header--center">
+        <span class="chapter mb-sm" style="display: block;">[10]</span>
+        <h2 class="title-section">Why Join ThreadPass?</h2>
+      </div>
+
+      <div class="grid grid--auto">
+        <div class="card">
+          <h3 class="title-card mb-md">Market Opportunity</h3>
+          <ul class="checklist">
+            <li><strong>€240M</strong> addressable market</li>
+            <li>Mandatory regulation = guaranteed demand by 2028</li>
+            <li>Underserved SME segment with few tailored solutions</li>
+          </ul>
+        </div>
+
+        <div class="card card--accent">
+          <h3 class="title-card mb-md">Your Impact</h3>
+          <ul class="checklist">
+            <li>Not a "nice-to-have" — regulatory credibility is existential</li>
+            <li>Founder-level impact on product and strategy</li>
+            <li>Become recognized voice in EU fashion sustainability</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 class="title-card mb-md">The Team</h3>
+          <ul class="checklist">
+            <li>Proven co-founders with fashion + tech expertise</li>
+            <li>Berlin Startup Incubator support</li>
+            <li>Execution-focused — already building</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       FOOTER
+       ====================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__content">
+        <img src="threadpass-png.png" alt="ThreadPass" class="footer__logo">
+        <p class="mb-sm">
+          <strong>ThreadPass</strong> — Digital Product Passport Platform
+        </p>
+        <p style="font-size: 13px; opacity: 0.7;">
+          Document prepared by ThreadPass founding team — January 2026<br>
+          Berlin, Germany | Startup Incubator Berlin Program
+        </p>
+        <p class="mt-md" style="font-size: 13px; opacity: 0.7;">
+          Questions? Contact us to schedule a meeting.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
